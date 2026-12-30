@@ -1,0 +1,13 @@
+<nav class="navbar" [class.navbar--visible]="isVisible">
+  <div class="navbar__inner">
+    @for (link of links; track link.section) {
+      <button
+        class="navbar__link"
+        [class.navbar__link--active]="activeSection === link.section"
+        (click)="scrollTo(link.section)"
+      >
+        {{ link.label }}
+      </button>
+    }
+  </div>
+</nav>
